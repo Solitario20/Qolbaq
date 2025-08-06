@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Qolbaq Saytı - WhatsApp Mesaj</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f9f9f9, #e0f7fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      color: #00796b;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1ebe5d;
+    }
+    a{
+        display: block;
+        margin-bottom: 20px;
+        text-decoration: none;
+        color: #00796b;
+        font-weight: bold;
+        border: #00796b 2px solid;
+        border-radius: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html">ana səhifə</a>
+    <h2>alacağınız qolbağın növünü (tək/cütlük üçün) rəngini hərfini neçə ədəd istədiyinizi və çatdırılma üçün lazım olan məlumatları buraya daxil edərək göndər düyməsinə basın.
+    </h2>
+    <textarea id="message" placeholder="Buraya mesajınızı yazın..."></textarea>
+    <button onclick="sendToWhatsApp()">Göndər</button>
+  </div>
+
+  <script>
+    function sendToWhatsApp() {
+      const message = document.getElementById("message").value;
+      const phoneNumber = "994557121888"; // Öz nömrəni buraya yaz
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+</body>
+</html>
